@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<title>Final inspection report</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff7a1a,#b84a00);--paper:light-dark(#fff,#1f1a17);--ink:light-dark(#1b1512,#fff4ea);--soft:light-dark(#6a5b51,#cbb8aa);--line:light-dark(#e6dcd4,#463a33);--pink:light-dark(#d81e5b,#ff6f9c);--on:light-dark(#fff,#2a0713)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 17px/1.5 Barlow,Arial,sans-serif;overflow-x:clip;display:grid;place-items:center;padding:20px 16px}
+main{width:100%;max-width:460px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:44px}h2{font-size:36px}p{margin:10px 0 0}
+button{font:600 18px/1.2 Barlow,Arial,sans-serif;min-height:52px;padding:12px 22px;border-radius:10px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.go{background:var(--pink);border-color:var(--pink);color:var(--on)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+#hat{display:block;width:min(230px,62vw);margin:0 auto -14px;position:relative}
+#hat .face{transition:transform .25s}
+.sheet{background:var(--paper);border-radius:14px;padding:30px 24px 26px;box-shadow:0 10px 0 #0003}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-bottom:22px;overflow:hidden}
+.bar i{display:block;height:100%;width:8%;background:var(--pink);transition:width .4s}
+.btns{display:grid;gap:12px;margin-top:24px}
+.soft{color:var(--soft)}
+#arena{position:relative;height:200px;margin-top:20px}
+#yes{position:absolute;left:50%;top:0;transform:translateX(-50%);transition:font-size .2s,padding .2s;white-space:nowrap}
+#no{position:absolute;left:50%;top:120px;transform:translateX(-50%);transition:left .18s,top .18s;white-space:nowrap}
+#msg{min-height:52px}
+.cert{border:3px double var(--pink);border-radius:8px;padding:22px 16px;text-align:center}
+.stamp{display:inline-block;margin:16px 0 4px;padding:6px 16px;border:4px solid var(--pink);border-radius:8px;color:var(--pink);font:700 34px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;transform:rotate(-6deg);animation:hit .35s ease-in}
+@keyframes hit{from{transform:rotate(-6deg) scale(2.4);opacity:0}}
+#copytext{user-select:all;background:var(--line);border-radius:8px;padding:10px 14px;margin-top:18px}
+.bit{position:fixed;top:-20px;width:10px;height:16px;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<svg id="hat" viewBox="0 0 230 150" role="img" aria-label="Isang engineer na naka-hard hat">
+<circle cx="115" cy="104" r="56" fill="#f6c7a0"/><path d="M115 48a56 56 0 0 1 0 112c30-20 38-80 0-112z" fill="#e5a878"/>
+<g class="face"><circle cx="95" cy="104" r="6" fill="#1b1512"/><circle cx="137" cy="104" r="6" fill="#1b1512"/><circle cx="82" cy="119" r="8" fill="#ff8c8c"/><circle cx="150" cy="119" r="8" fill="#ff8c8c"/><path id="mouth" d="M103 119q13 12 26 0" fill="none" stroke="#1b1512" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M50 80a65 65 0 0 1 130 0z" fill="#fff"/><path d="M140 20a65 65 0 0 1 40 60h-28q4-34-12-60z" fill="#e3dcd6"/><path d="M103 14q12-6 24 0v66h-24z" fill="#ffe1c7"/><rect x="36" y="76" width="158" height="14" rx="7" fill="#fff"/><rect x="50" y="86" width="130" height="5" fill="#0002"/>
+</svg>
+<div class="sheet">
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+
+<section>
+<h1>Final inspection report</h1>
+<p>Good day, Engr. Chin. Tapos na ang MPRAP, pero may ilang items pa na kailangan ng professional judgment mo.</p>
+<div class="btns"><button class="go" data-next id="start">Start inspection</button></div>
+</section>
+
+<section hidden>
+<h2>Structurally sound ba ang MPRAP?</h2>
+<p class="soft">Consider all dead loads, live loads, at puyat loads.</p>
+<div class="btns"><button data-next id="pass">Pass</button><button class="go" data-next id="pass2">Pass with flying colors</button></div>
+</section>
+
+<section hidden>
+<h2>Cute ba si Engr. Rei?</h2>
+<p id="msg" class="soft" aria-live="polite">Yes or No lang po. Walang partial credit.</p>
+<div id="arena"><button class="go" id="yes" data-next>Yes</button><button id="no">No</button></div>
+</section>
+
+<section hidden>
+<h2>1 unmet need found: food trip with Engr. Rei</h2>
+<p id="lead">Noted po ang finding.</p>
+<p>Recommendation: kain tayo pag nagkita, ikaw ang pipili kung saan. For your approval, Engr.</p>
+<p class="soft">Gumagana na pareho ang buttons dito, promise.</p>
+<div class="btns"><button class="go" id="approve">Approved</button><button id="revise">For revision</button></div>
+</section>
+
+<section hidden>
+<div class="cert"><h2 id="endtitle"></h2><div class="stamp" id="stamp"></div><p id="endtext"></p><p class="soft" id="sign"></p></div>
+<p id="copytext"></p>
+<div class="btns"><button class="go" id="copy">Copy reply for Rei</button></div>
+<p class="soft" id="copynote" aria-live="polite">I-paste mo lang sa chat natin, o i-screenshot mo ito.</p>
+</section>
+</div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),secs=[...document.querySelectorAll('section')];
+let step=0,tries=0,last=0,caught=false,result='';
+const lines=['Error: No is outside the allowable limits.','Please recheck your computation, Engr.','Hindi po pasado sa code ang sagot na yan.','Factor of safety exceeded. Yes na lang kasi.','Okay, okay. Ang tibay mo, Engr. Panalo ka na.'];
+const spots=[[4,140],[96,96],[8,100],[92,146],[50,128]];
+function show(n){step=n;secs.forEach((s,i)=>s.hidden=i!==n);$('fill').style.width=[8,30,55,80,100][n]+'%'}
+function dodge(){
+  const now=Date.now();if(caught||now-last<260)return;last=now;
+  const [x,y]=spots[tries],no=$('no');$('msg').textContent=lines[tries];tries++;
+  $('yes').style.fontSize=18+tries*3+'px';$('yes').style.padding=12+tries*2+'px '+(22+tries*6)+'px';
+  $('mouth').setAttribute('d',tries<5?'M106 124q10 -8 20 0':'M101 117q15 20 30 0');
+  document.querySelector('.face').style.transform=`translateX(${x<50?-8:8}px)`;
+  if(tries===5){caught=true;no.textContent='Fine, slight lang'}
+  no.style.transform='none';
+  no.style.left=($('arena').clientWidth-no.offsetWidth)*x/100+'px';no.style.top=y+'px';
+}
+$('no').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge()});
+$('no').addEventListener('pointerdown',dodge);
+$('no').addEventListener('click',()=>{
+  if(!caught)return dodge();
+  if(Date.now()-last<450)return;
+  $('lead').textContent='"Slight lang." Tinatanggap po namin ang partial credit.';smile();show(3)});
+function smile(){$('mouth').setAttribute('d','M101 117q15 20 30 0');document.querySelector('.face').style.transform=''}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{
+  if(b.id==='yes'){$('lead').textContent='Yes daw. Naka-record na po yan, Engr.';smile()}
+  show(step+1)}));
+function finish(r){
+  result=r;const ok=r==='ok';
+  $('endtitle').textContent=ok?'Certificate of approval':'Returned for revision';
+  $('stamp').textContent=ok?'Approved':'For revision';
+  $('endtext').textContent=ok?'One food trip with Engr. Rei. Ikaw ang pipili, sagot ko na.':'Noted po, Engr. No pressure at walang deadline. Salamat sa pag-inspect!';
+  $('sign').textContent=(ok?'Reviewed and approved by: ':'Reviewed by: ')+'Engr. Chin, '+new Date().toLocaleDateString('en-PH',{month:'long',day:'numeric',year:'numeric'});
+  $('copytext').textContent=ok?'Approved na po ang food trip, Engr. Rei 😋':'For revision po, Engr. Rei 😄';
+  show(4);
+}
+$('approve').addEventListener('click',()=>{finish('ok');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=['#ffffff','#d81e5b','#ffd6a8','#1b1512'];
+  for(let i=0;i<50;i++){const b=document.createElement('i');b.className='bit';b.style.left=Math.random()*98+'%';b.style.background=c[i%4];b.style.animationDelay=Math.random()*.8+'s';document.body.append(b);setTimeout(()=>b.remove(),3800)}});
+$('revise').addEventListener('click',()=>finish('rev'));
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('copytext').textContent);$('copynote').textContent='Copied. I-paste mo na lang sa chat natin.'}
+  catch{const r=document.createRange();r.selectNodeContents($('copytext'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copynote').textContent='Hindi na-copy. Naka-select na ang text, i-copy mo na lang.'}});
+}
+</script>
+</body>
+</html>
