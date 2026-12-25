@@ -76,6 +76,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </section>
 
 <section hidden>
+<p class="soft">System detected an unsaid message:</p>
+<h2 id="unsaid">“I like you na, Rei.”</h2>
+<p>Paki-validate po, Engr. Makikita mo muna ang reply bago mo i-send.</p>
+<div class="btns"><button class="go" id="confirm">Confirm 😳</button><button id="deny">Deny, system error lang yan 😂</button></div>
+</section>
+
+<section hidden>
 <div class="cert"><h2 id="endtitle"></h2><div class="stamp" id="stamp"></div><p id="endtext"></p><p class="soft" id="sign"></p></div>
 <p id="copytext"></p>
 <div class="btns"><button class="go" id="copy">Copy reply for Rei</button></div>
@@ -86,10 +93,10 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <script>
 {
 const $=i=>document.getElementById(i),secs=[...document.querySelectorAll('section')];
-let step=0,tries=0,last=0,caught=false,result='';
+let step=0,tries=0,last=0,caught=false;
 const lines=['Error: No is outside the allowable limits.','Please recheck your computation, Engr.','Hindi po pasado sa code ang sagot na yan.','Factor of safety exceeded. Yes na lang kasi.','Okay, okay. Ang tibay mo, Engr. Panalo ka na.'];
 const spots=[[4,140],[96,96],[8,100],[92,146],[50,128]];
-function show(n){step=n;secs.forEach((s,i)=>s.hidden=i!==n);$('fill').style.width=[8,30,55,80,100][n]+'%'}
+function show(n){step=n;secs.forEach((s,i)=>s.hidden=i!==n);$('fill').style.width=[8,28,48,68,86,100][n]+'%'}
 function dodge(){
   const now=Date.now();if(caught||now-last<260)return;last=now;
   const [x,y]=spots[tries],no=$('no');$('msg').textContent=lines[tries];tries++;
@@ -111,18 +118,21 @@ document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',(
   if(b.id==='yes'){$('lead').textContent='Yes daw. Naka-record na po yan, Engr.';smile()}
   show(step+1)}));
 function finish(r){
-  result=r;const ok=r==='ok';
+  const ok=r!=='rev';
   $('endtitle').textContent=ok?'Certificate of approval':'Returned for revision';
   $('stamp').textContent=ok?'Approved':'For revision';
   $('endtext').textContent=ok?'One food trip with Engr. Rei. Ikaw ang pipili, sagot ko na.':'Noted po, Engr. No pressure at walang deadline. Salamat sa pag-inspect!';
   $('sign').textContent=(ok?'Reviewed and approved by: ':'Reviewed by: ')+'Engr. Chin, '+new Date().toLocaleDateString('en-PH',{month:'long',day:'numeric',year:'numeric'});
-  $('copytext').textContent=ok?'Approved na po ang food trip, Engr. Rei 😋':'For revision po, Engr. Rei 😄';
-  show(4);
+  $('copytext').textContent={yes:'Approved na po. At confirmed, I like you na, Rei 😳',no:'Approved ang food trip, pero may system error, Engr. 😂',rev:'For revision po, Engr. Rei 😄'}[r];
+  show(5);
 }
-$('approve').addEventListener('click',()=>{finish('ok');
+$('approve').addEventListener('click',()=>show(4));
+$('deny').addEventListener('click',()=>{finish('no');party()});
+$('confirm').addEventListener('click',()=>{finish('yes');party()});
+function party(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const c=['#ffffff','#d81e5b','#ffd6a8','#1b1512'];
-  for(let i=0;i<50;i++){const b=document.createElement('i');b.className='bit';b.style.left=Math.random()*98+'%';b.style.background=c[i%4];b.style.animationDelay=Math.random()*.8+'s';document.body.append(b);setTimeout(()=>b.remove(),3800)}});
+  for(let i=0;i<50;i++){const b=document.createElement('i');b.className='bit';b.style.left=Math.random()*98+'%';b.style.background=c[i%4];b.style.animationDelay=Math.random()*.8+'s';document.body.append(b);setTimeout(()=>b.remove(),3800)}}
 $('revise').addEventListener('click',()=>finish('rev'));
 $('copy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText($('copytext').textContent);$('copynote').textContent='Copied. I-paste mo na lang sa chat natin.'}
